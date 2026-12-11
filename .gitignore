@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-offline-tmp/
+*.tsbuildinfo
+
+# Local preview, secrets & reference media (do not publish to GitHub)
+goodfellas-vibe-playground-offline.html
+512891912-1-208.mp4
+站长口令.txt
+站长头像.webp
+站长头像2.webp
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

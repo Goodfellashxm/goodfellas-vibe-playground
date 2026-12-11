@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Noto Sans SC", "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Space Grotesk", "Noto Sans SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --lab-olive: #3a4232;
+  --lab-charcoal: #1e221f;
+  --lab-crt: #08140c;
+  --lab-phosphor: #33ff66;
+  --lab-phosphor-dim: #1a6b33;
+  --lab-amber: #ffb000;
+  --lab-hazard: #d4a017;
+  --lab-danger: #a82820;
+  --lab-silk: #c8cfc2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  /* 浅色：1950s 原子朋克战地技术手册 / 做旧档案纸 */
+  body {
+    background-color: #efece1;
+    color: #20261d;
+    transition: background-color 0.28s ease, color 0.28s ease;
+    overflow-x: hidden;
+  }
+
+  /* 深色（默认）：LAB-01W 战地铸铁示波工作台 */
+  .dark body {
+    background-color: #111611;
+    color: #dce4d6;
+  }
+}
+
+/* 原子朋克工作台方格刻度底纹 */
+.bg-lab-subtle {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(58, 66, 50, 0.14) 1px, transparent 0),
+    linear-gradient(to right, rgba(58, 66, 50, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 66, 50, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.dark .bg-lab-subtle {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(51, 255, 102, 0.095) 1px, transparent 0),
+    linear-gradient(to right, rgba(26, 107, 51, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26, 107, 51, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+/* LAB-01W 招牌黄黑工业警示细条 */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #d4a017 0px,
+    #d4a017 7px,
+    #1e221f 7px,
+    #1e221f 14px
+  );
+}
+
+/* 极细腻 CRT 扫描线叠层（供局部卡片/标题头点缀） */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.16) 3px
+  );
+}
+
+/* 军工铸铁外壳微妙金属拉丝感（暗色模式） */
+.dark .atompunk-chassis {
+  background-image: linear-gradient(155deg, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* EMC 铜箔胶带 & 战地遮蔽胶带 */
+.tape-copper {
+  background: linear-gradient(105deg, rgba(212, 160, 23, 0.56), rgba(255, 176, 0, 0.65), rgba(168, 96, 18, 0.52));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.tape-olive {
+  background: linear-gradient(105deg, rgba(92, 114, 78, 0.52), rgba(124, 146, 106, 0.58), rgba(68, 84, 58, 0.5));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.tape-phosphor {
+  background: linear-gradient(105deg, rgba(26, 107, 51, 0.55), rgba(51, 255, 102, 0.36), rgba(26, 107, 51, 0.5));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.tape-danger {
+  background: linear-gradient(105deg, rgba(168, 40, 32, 0.5), rgba(214, 72, 58, 0.52), rgba(140, 32, 26, 0.48));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* 复古军工虚线印章 */
+.stamp-badge {
+  border: 1.5px dashed currentColor;
+  letter-spacing: 0.04em;
+}
+
+/* 桌面卡片/便签悬停扶正（乱中取静） */
+.clean-card,
+.sticky-note {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
+}
+
+.clean-card:hover,
+.sticky-note:hover {
+  transform: translateY(-3px) rotate(0deg) !important;
+}
+
+/* 卡片错峰入场 */
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* PocketScan 扫频光束 */
+@keyframes emi-sweep {
+  0% {
+    transform: translateX(-16px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(420px);
+    opacity: 0;
+  }
+}
+
+.animate-emi-sweep {
+  animation: emi-sweep 4.6s linear infinite;
+}
+
+/* 战术框选行军蚁 */
+@keyframes march-ants {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-march-ants {
+  animation: march-ants 1.4s linear infinite;
+}
+
+/* 脉冲呼吸点 */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* 收藏/拍手微星火 */
+@keyframes pop-spark {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.2);
+  }
+}
+
+.animate-pop-spark {
+  animation: pop-spark 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 弹窗柔和弹出 */
+@keyframes modal-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(90, 108, 78, 0.48);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(51, 255, 102, 0.5);
+}
+
+/* ==================== Q 萌立体平面示波器（LAB-01W Pocket Edition） ==================== */
+.osc-chassis {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(168deg, #53604a 0%, #414c39 48%, #343d2e 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -3px 0 rgba(20, 25, 18, 0.45),
+    0 6px 0 #232a1f,
+    0 14px 28px -6px rgba(10, 15, 10, 0.42);
+}
+
+.osc-bezel {
+  background: linear-gradient(180deg, #1a2019 0%, #242c22 100%);
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.78),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.13),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.osc-crt-glass {
+  box-shadow:
+    inset 0 5px 14px rgba(0, 0, 0, 0.88),
+    inset 0 0 0 1px rgba(51, 255, 102, 0.08);
+}
+
+.osc-deck {
+  background: linear-gradient(180deg, #272f24 0%, #1f261d 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.52),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* 胖墩墩机械小键帽：真实厚度 + 按下下沉 */
+.osc-keycap {
+  background: linear-gradient(180deg, #3c4636 0%, #2e362a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2.5px 0 #181e16,
+    0 3.5px 5px rgba(0, 0, 0, 0.34);
+  transition:
+    transform 0.09s ease,
+    box-shadow 0.09s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.osc-keycap:hover {
+  background: linear-gradient(180deg, #475340 0%, #353f30 100%);
+}
+
+.osc-keycap:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 0.5px 0 #181e16;
+}
+
+.osc-keycap-active {
+  background: linear-gradient(180deg, #1b3422 0%, #132518 100%);
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(51, 255, 102, 0.36),
+    0 1px 0 #121811;
+}
+
+/* 立体旋钮底座与旋帽 */
+.osc-knob-cap {
+  background:
+    radial-gradient(circle at 32% 28%, #5b6653 0%, #3b4436 56%, #282f25 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.25),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.5),
+    0 4px 0 #191f17,
+    0 7px 12px rgba(0, 0, 0, 0.48);
+}
+
+/* 圆润拨片开关凹槽 */
+.osc-toggle-well {
+  background: #171d16;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.72),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 自定义机械推子滑条（透明原生 input 叠加在立体视觉轨道上，确保移动端丝滑跟手） */
+.osc-fader-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.osc-fader-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: grab;
+}
+
+.osc-fader-input:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+.osc-fader-input::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: grab;
+}
