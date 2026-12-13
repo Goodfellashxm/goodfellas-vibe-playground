@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/admin/cms",
+      "mountPath": "/api/admin",
+      "method": "POST",
+      "module": [
+        "api/admin/cms.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/admin/media",
+      "mountPath": "/api/admin",
+      "method": "DELETE",
+      "module": [
+        "api/admin/media.ts:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/admin/media",
+      "mountPath": "/api/admin",
+      "method": "POST",
+      "module": [
+        "api/admin/media.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/admin/stats",
+      "mountPath": "/api/admin",
+      "method": "GET",
+      "module": [
+        "api/admin/stats.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/cms/content",
+      "mountPath": "/api/cms",
+      "method": "GET",
+      "module": [
+        "api/cms/content.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/media/:id",
+      "mountPath": "/api/media",
+      "method": "GET",
+      "module": [
+        "api/media/[id].ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/reactions",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/reactions.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/reactions",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/reactions.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/visit",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/visit.ts:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

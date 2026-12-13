@@ -1,0 +1,11 @@
+{
+  "name": "goodfellas-vibe-playground",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./dist",
+  "kv_namespaces": [
+    {
+      "binding": "PLAYGROUND_KV",
+      "id": "2e4b875a2e844c1cba15fb42f83105e2"
+    }
+  ]
+}
