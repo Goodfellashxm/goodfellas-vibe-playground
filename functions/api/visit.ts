@@ -58,24 +58,23 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     stats.postViews[postId] = (stats.postViews[postId] ?? 0) + 1
   }
 
-  // 匿名去重 UV（基于本地随机 visitorId 或访客 IP 哈希，不保存明文 IP）
-  const rawVisitor =
-    typeof body.visitorId === 'string' && body.visitorId.trim().length >= 8
-      ? body.visitorId.trim().slice(0, 48)
-      : context.request.headers.get('CF-Connecting-IP') || 'anon'
-  const cleanId = rawVisitor.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'anon'
+  // 匿名去重 UV（仅在携带有效前端随机 visitorId 时计入，完全不读取或存储任何 IP 信息）
+  const rawVisitor = typeof body.visitorId === 'string' ? body.visitorId.trim() : ''
+  const cleanId = /^[a-zA-Z0-9_-]{8,48}$/.test(rawVisitor) ? rawVisitor : ''
 
-  const allUvKey = `uv:all:${cleanId}`
-  const dayUvKey = `uv:day:${today}:${cleanId}`
+  if (cleanId) {
+    const allUvKey = `uv:all:${cleanId}`
+    const dayUvKey = `uv:day:${today}:${cleanId}`
 
-  const [seenAll, seenToday] = await Promise.all([kv.get(allUvKey), kv.get(dayUvKey)])
-  if (!seenAll) {
-    stats.totalUv += 1
-    await kv.put(allUvKey, '1')
-  }
-  if (!seenToday) {
-    stats.dailyUv[today] = (stats.dailyUv[today] ?? 0) + 1
-    await kv.put(dayUvKey, '1', { expirationTtl: 172800 })
+    const [seenAll, seenToday] = await Promise.all([kv.get(allUvKey), kv.get(dayUvKey)])
+    if (!seenAll) {
+      stats.totalUv += 1
+      await kv.put(allUvKey, '1')
+    }
+    if (!seenToday) {
+      stats.dailyUv[today] = (stats.dailyUv[today] ?? 0) + 1
+      await kv.put(dayUvKey, '1', { expirationTtl: 172800 })
+    }
   }
 
   stats.updatedAt = new Date().toISOString()
