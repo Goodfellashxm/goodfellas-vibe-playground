@@ -124,14 +124,14 @@ export function Footer() {
             {siteConfig.authorName} 个人享有知识产权，保留所有权利（All Rights Reserved），且未以任何开源协议对外授权。未经作者书面许可，禁止任何形式的搬运、洗稿、去除标识二次分发、反向仿冒或商业用途（非商业学习交流可在注明作者与原文链接的前提下合理引用）。
           </p>
           <p>
-            性质、免责与商标声明：本站为非经营性个人技术与生活博客，所记录之项目与实验均为作者个人技术折腾、效率探索与家庭自用实验，仅限自用与思路分享，均未对外开源，不提供任何源代码、软件安装包（APK / HAP / 离线包）、原生求解库、模型权重或商业游戏数据分发，亦无任何商业化、云托管运营及盈利计划。文中为客观说明技术兼容、测试设备、文档格式与开发背景而以纯文字提及的
+            性质、免责与商标声明：本站为非经营性个人技术与生活博客，所记录之项目与实验均为作者个人技术折腾、效率探索与家庭自用实验，仅限自用与思路分享，均未对外开源，不提供任何源代码、软件安装包（APK / HAP / 离线包）、3MF / STEP 模型文件、固件镜像、原生求解库、模型权重或商业游戏数据分发，亦无任何商业化、云托管运营及盈利计划。文中为客观说明技术兼容、测试设备、文档格式、仿真环境与开发背景而以纯文字提及的
             Android™ 与 Android TV™（Google LLC）、HarmonyOS™ 与 MateTV™（华为技术有限公司）、Sony® 与 BRAVIA®（Sony Group Corporation）、LTspice® 及 Analog Devices®（Analog Devices, Inc.）、
             Keysight®（Keysight Technologies, Inc.）、Rohde &amp; Schwarz®（Rohde &amp; Schwarz GmbH &amp; Co. KG）、
             Infineon®（Infineon Technologies AG）、Texas Instruments®（Texas Instruments Incorporated）、
-            DEVSIM®（DEVSIM LLC）、Wolfspeed®（Wolfspeed, Inc.）、
+            DEVSIM®（DEVSIM LLC）、Wolfspeed®（Wolfspeed, Inc.）、Webots®（Cyberbotics Ltd.）、ESP32™（乐鑫信息科技）、MPU-6050（TDK InvenSense）、
             Microsoft®、Windows®、Word 与 PowerPoint（Microsoft Corporation）、Adreno™（Qualcomm Incorporated）、OpenCL™（Khronos Group Inc.）、
             Node.js®（OpenJS Foundation）、MiniMax（上海稀宇科技有限公司）及 Sudden Strike®（相关合法权利人）等均为其各自权利人的商标或标识，
-            部分个人实验所涉开源组件（如 ngspice、KataGo、DEVSIM 矩阵模块、SuperLU、Boost、AndroidX 等）均遵循其各自开源协议且部分实验代号与任何同名传统出版物、软件项目或机构无关。
+            部分个人实验所涉开源组件（如 ngspice、KataGo、DEVSIM 矩阵模块、SuperLU、Boost、AndroidX、MicroPython、PrusaSlicer、Blender、ODE 等）均遵循其各自开源协议且部分实验代号与任何同名传统出版物、软件项目或机构无关。
             本站及文中个人实验与上述任何企业、版权方、开源组织或行业标准机构无任何隶属、授权、赞助或官方背书关系。
           </p>
         </div>
