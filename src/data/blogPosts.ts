@@ -717,17 +717,17 @@ export const blogPosts: BlogPost[] = [
     accent: 'amber',
     coverImage: './media/screenshots/tiger-rc/cover.jpg',
     video: {
-      title: '1 分钟数字样机演示：虎式 1:18（R19）三维装配、192 节履带越障与预载配平',
+      title: '1 分钟数字样机实跑演示：虎式 1:18（R19）3D 履带越障、弧板热力与预载配平',
       duration: '00:58',
       mp4Url: './media/videos/tiger-rc-demo.mp4',
       posterUrl: './media/screenshots/tiger-rc/cover.jpg',
       summary:
-        '完整展示 1:18 虎式 R19 三维分件装配台、三层模块化爆炸图、192 节逐节履带与双向缓冲张紧机构、Webots 16 mm 台阶与 8° 反向交错凸台 7 分区接触热力，以及 12.40 N 左右预载钢片配对计算器。',
+        '开场直出 Webots 192 节刚体履带实跑 16 mm 台阶与 8° 反向交错凸台 3D 动态画面，完整演示 24 盘 319 件三层分解、双向缓冲张紧、4 段实时物理回放（台阶/凸台/复合坡/横坡原地转向）与 12.40 N 左右预载配对计算器。',
       chapters: [
-        { time: '00:05', label: '1:18 R19 三维分件装配台（773 实例 / 炮塔双轴联动）' },
-        { time: '00:13', label: '24 盘 319 件模块化分解与 192 节履带双向缓冲张紧' },
-        { time: '00:29', label: 'Webots 16 mm 全宽台阶净空与 8° 反向凸台弧板热力' },
-        { time: '00:45', label: '张紧滑座左右 12.40 N 预载钢片配对计算器' },
+        { time: '00:00', label: '片头直出：192 节履带实时爬 16 mm 台阶与 8° 交错凸台' },
+        { time: '00:09', label: '24 盘 319 件三层爆炸图与左后双向缓冲张紧机构' },
+        { time: '00:21', label: 'Webots 实跑回放：台阶净空、弧板 7 分区热力与复合坡尾隙' },
+        { time: '00:41', label: '10° 横坡 MPU-6050 原地转向补偿与 12.40 N 预载配对' },
       ],
     },
     screenshots: [
